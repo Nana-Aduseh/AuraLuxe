@@ -33,7 +33,17 @@ export default function OrderConfirmationPage() {
         : 0),
     0,
   );
-  const hasExtensionBulkDiscount = extensionQuantity > 20;
+  const hasExtensionBulkDiscount =
+    extensionQuantity > 20 &&
+    orderItems.some(
+      (item) =>
+        item.product?.product_type === "extension" &&
+        !(
+          item.product.promo_enabled &&
+          typeof item.product.discounted_price === "number" &&
+          item.product.discounted_price > 0
+        ),
+    );
 
   useEffect(() => {
     let cancelled = false;

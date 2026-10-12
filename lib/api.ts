@@ -49,6 +49,11 @@ export function getCheckoutUnitPrice(
 ) {
   if (
     item.product?.product_type === "extension" &&
+    !(
+      item.product.promo_enabled &&
+      typeof item.product.discounted_price === "number" &&
+      item.product.discounted_price > 0
+    ) &&
     extensionQuantity > EXTENSION_BULK_QUANTITY
   ) {
     return EXTENSION_BULK_PRICE;

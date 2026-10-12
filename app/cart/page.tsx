@@ -202,7 +202,17 @@ export default function CartPage() {
   }
 
   const extensionQuantity = getCheckoutExtensionQuantity(cartItems)
-  const hasExtensionBulkDiscount = extensionQuantity > 20
+  const hasExtensionBulkDiscount =
+    extensionQuantity > 20 &&
+    cartItems.some(
+      (item) =>
+        item.product?.product_type === 'extension' &&
+        !(
+          item.product.promo_enabled &&
+          typeof item.product.discounted_price === 'number' &&
+          item.product.discounted_price > 0
+        ),
+    )
   const total = cartItems.reduce(
     (sum, item) =>
       sum + getCheckoutUnitPrice(item, extensionQuantity) * (item.quantity_ordered || 1),
