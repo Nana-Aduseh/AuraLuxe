@@ -67,7 +67,7 @@ export default function Footer() {
               <li className="flex items-center gap-2">
                 <span className="text-primary-foreground text-sm font-medium">TikTok:</span>
                 <a
-                  href="https://tiktok.com/@auraluxehair"
+                  href="https://www.tiktok.com/@aura_luxe_extensions"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary-foreground/80 hover:text-primary-foreground transition-colors text-sm"
