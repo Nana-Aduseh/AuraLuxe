@@ -15,7 +15,7 @@ import {
 } from "@/lib/api";
 import { createClient } from "@/lib/supabase/client";
 import { persistGuestOrderContext } from "@/lib/guest-orders";
-import { getPaystackCustomerTotal, getPaystackFee } from "@/lib/payment-fees";
+import { getCheckoutTotal, getCheckoutTax } from "@/lib/checkout-tax";
 import WhatsAppButton from "@/components/whatsapp-button";
 import { PrePaystackModal } from "@/components/payment/pre-paystack-modal";
 import {
@@ -335,8 +335,8 @@ export default function CheckoutPage() {
     
     return sum + itemTotal;
   }, 0);
-  const paystackFee = getPaystackFee(total);
-  const customerTotal = getPaystackCustomerTotal(total);
+  const taxAmount = getCheckoutTax(total);
+  const customerTotal = getCheckoutTotal(total);
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const digitsOnly = e.target.value.replace(/\D/g, "");
@@ -474,7 +474,7 @@ export default function CheckoutPage() {
             guest_info: guestInfo,
             cart_items: serializedCartItems,
             total_amount: customerTotal,
-            paystack_fee: paystackFee,
+            tax_amount: taxAmount,
             order_mode: checkoutMode,
           },
         }),
@@ -909,8 +909,8 @@ export default function CheckoutPage() {
                         <span>{formatPrice(total)}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span>Transaction fee</span>
-                        <span>{formatPrice(paystackFee)}</span>
+                        <span>Tax (2%)</span>
+                        <span>{formatPrice(taxAmount)}</span>
                       </div>
                       <div className="flex justify-between border-t border-gray-200 pt-2 text-base font-bold text-amber-600">
                         <span>Amount to Pay</span>
@@ -995,8 +995,8 @@ export default function CheckoutPage() {
                   <span>{formatPrice(total)}</span>
                 </div>
                 <div className="flex justify-between text-sm text-gray-600">
-                  <span>Transaction fee</span>
-                  <span>{formatPrice(paystackFee)}</span>
+                  <span>Tax (2%)</span>
+                  <span>{formatPrice(taxAmount)}</span>
                 </div>
                 <div className="flex justify-between font-semibold text-gray-900">
                   <span>Amount to Pay:</span>

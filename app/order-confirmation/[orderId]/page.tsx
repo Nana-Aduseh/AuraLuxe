@@ -11,13 +11,46 @@ import { persistGuestOrderContext } from "@/lib/guest-orders";
 import { clearGuestCartItems } from "@/lib/guest-cart";
 import { clearCart } from "@/lib/api";
 import { createClient } from "@/lib/supabase/client";
+import { CHECKOUT_TAX_RATE } from "@/lib/checkout-tax";
 import WhatsAppButton from "@/components/whatsapp-button";
+
+type ReceiptItem = {
+  id?: string;
+  product_id?: string;
+  price_at_purchase?: number | null;
+  price?: number | null;
+  quantity_ordered?: number | null;
+  quantity?: number | null;
+  color_id?: string | null;
+  color_name?: string | null;
+  length_inches?: number | null;
+  product?: {
+    name?: string;
+    product_type?: string;
+    price?: number | null;
+    promo_enabled?: boolean | null;
+    discounted_price?: number | null;
+    length_inches?: number | null;
+  } | null;
+  color?: { color_name?: string | null } | null;
+};
+
+function getReceiptItemTotal(item: ReceiptItem) {
+  const unitPrice =
+    item.price_at_purchase ??
+    item.price ??
+    (item.product?.promo_enabled && item.product.discounted_price
+      ? item.product.discounted_price
+      : item.product?.price ?? 0);
+
+  return unitPrice * (item.quantity_ordered ?? item.quantity ?? 1);
+}
 
 export default function OrderConfirmationPage() {
   const params = useParams();
   const searchParams = useSearchParams();
   const [order, setOrder] = useState<any>(null);
-  const [orderItems, setOrderItems] = useState<any[]>([]);
+  const [orderItems, setOrderItems] = useState<ReceiptItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isConfirmingPayment, setIsConfirmingPayment] = useState(true);
@@ -44,6 +77,25 @@ export default function OrderConfirmationPage() {
           item.product.discounted_price > 0
         ),
     );
+  const calculatedSubtotal = orderItems.reduce(
+    (subtotal, item) => subtotal + getReceiptItemTotal(item),
+    0,
+  );
+  const hasReceiptSubtotal =
+    order?.product_subtotal != null || orderItems.length > 0;
+  const receiptSubtotal =
+    order?.product_subtotal != null
+      ? Number(order.product_subtotal)
+      : calculatedSubtotal;
+  const receiptTotal = Number(order?.total_amount ?? 0);
+  const receiptTax =
+    order?.tax_amount != null
+      ? Number(order.tax_amount)
+      : Math.round((receiptTotal - receiptSubtotal) * 100) / 100;
+  const receiptTaxLabel =
+    order?.tax_amount != null
+      ? `Tax (${Math.round(Number(order.tax_rate ?? CHECKOUT_TAX_RATE) * 100)}%)`
+      : "Transaction fee";
 
   useEffect(() => {
     let cancelled = false;
@@ -122,12 +174,18 @@ export default function OrderConfirmationPage() {
         }
 
         // Show the optimistic receipt immediately
+        const paymentMetadata = payload?.payData?.metadata ?? {};
         setOrder({
           id: payload?.order?.id || payload?.payData?.reference || orderId,
           payment_reference: payload?.payData?.reference || orderId,
           confirmation_status: payload?.order?.confirmation_status || 'confirmed',
           status: payload?.order?.status || 'processing',
           total_amount: payload?.order?.total_amount || (payload?.payData?.amount ? payload.payData.amount / 100 : fallbackTotal),
+          product_subtotal:
+            paymentMetadata.product_subtotal ??
+            (fallbackTotal > 0 ? fallbackTotal : null),
+          tax_amount: paymentMetadata.tax_amount ?? null,
+          tax_rate: paymentMetadata.tax_rate ?? null,
           guest_access_token: payload?.order?.guest_access_token || currentToken || null,
           created_at: payload?.order?.created_at || payload?.payData?.created_at || new Date().toISOString(),
         });
@@ -273,19 +331,21 @@ export default function OrderConfirmationPage() {
         </div>
 
         <div className="bg-white border-2 border-gray-300 p-6 space-y-4">
-          <div className="text-center border-b-2 border-gray-300 pb-3">
-            <div className="flex justify-center mb-2">
+          <div className="grid grid-cols-[5rem_1fr_5rem] items-center border-b-2 border-gray-300 pb-3 sm:grid-cols-3">
+            <div className="flex justify-center">
               <Image
                 src="/Hanny Luxe Hair Logo bg.png"
                 alt="Hanny's Luxe Hair"
-                width={100}
-                height={40}
-                className="h-10 w-auto"
-                style={{ width: 'auto', height: '2.5rem' }}
+                width={112}
+                height={112}
+                className="h-20 w-20 object-contain sm:h-28 sm:w-28"
               />
             </div>
-            <h1 className="text-lg font-bold text-gray-900">Hanny's Luxe Hair</h1>
-            <p className="text-xs text-gray-600">Premium Quality Hair Extensions</p>
+            <div className="text-center">
+              <h1 className="text-base font-bold text-gray-900 sm:text-lg">Hanny's Luxe Hair</h1>
+              <p className="text-[10px] text-gray-600 sm:text-xs">Premium Quality Hair Extensions</p>
+            </div>
+            <div aria-hidden="true" />
           </div>
 
           <div className="grid grid-cols-2 gap-4 text-sm border-b border-gray-300 pb-3">
@@ -322,8 +382,11 @@ export default function OrderConfirmationPage() {
                         {item.product?.name || item.product_id || "Unknown Product"}
                       </p>
                       <p className="text-gray-600 text-xs">
-                        Color: {item.color?.color_name || item.color_name || (item.color_id ? "Loading..." : "N/A")} | Length: {item.product?.length_inches || item.length_inches || "N/A"}
-                        " | Qty: {item.quantity_ordered ?? item.quantity ?? 1}
+                        Color: {item.color?.color_name || item.color_name || (item.color_id ? "Loading..." : "N/A")}
+                        {item.product?.product_type === "extension" && (
+                          <> | Length: {item.product.length_inches || item.length_inches || "N/A"}"</>
+                        )}
+                        {" | Qty: "}{item.quantity_ordered ?? item.quantity ?? 1}
                       </p>
                       {!item.product && (
                         <p className="text-xs text-orange-600 mt-1">
@@ -332,14 +395,7 @@ export default function OrderConfirmationPage() {
                       )}
                     </div>
                     <p className="font-semibold text-gray-900 whitespace-nowrap">
-                      {formatPrice(
-                        (item.price_at_purchase ?? 
-                         item.price ?? 
-                         (item.product?.promo_enabled && item.product?.discounted_price 
-                           ? item.product.discounted_price 
-                           : item.product?.price ?? 0)) * 
-                        (item.quantity_ordered ?? item.quantity ?? 1)
-                      )}
+                      {formatPrice(getReceiptItemTotal(item))}
                     </p>
                   </div>
                 ))
@@ -356,9 +412,23 @@ export default function OrderConfirmationPage() {
             </div>
           </div>
 
-          <div className="border-t-2 border-gray-300 pt-2 text-sm font-bold flex justify-between">
-            <span>TOTAL:</span>
-            <span className="text-amber-600 text-base">{formatPrice(order.total_amount)}</span>
+          <div className="space-y-2 border-t-2 border-gray-300 pt-2 text-sm">
+            {hasReceiptSubtotal && (
+              <>
+                <div className="flex justify-between">
+                  <span>Subtotal:</span>
+                  <span>{formatPrice(receiptSubtotal)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>{receiptTaxLabel}:</span>
+                  <span>{formatPrice(receiptTax)}</span>
+                </div>
+              </>
+            )}
+            <div className="flex justify-between font-bold">
+              <span>TOTAL:</span>
+              <span className="text-amber-600 text-base">{formatPrice(receiptTotal)}</span>
+            </div>
           </div>
 
           <div className="text-center text-xs text-gray-600 border-t border-gray-300 pt-2">
