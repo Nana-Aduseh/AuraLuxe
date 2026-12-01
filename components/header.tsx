@@ -216,15 +216,15 @@ export default function Header({ onSearch }: HeaderProps) {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 flex-shrink-0">
             <Image
-              src="/aura-luxe-logo.png"
-              alt="AuraLuxe Hair"
+              src="/Hanny Luxe Hair Logo bg.png"
+              alt="Hanny's Luxe Hair"
               width={150}
               height={64}
               className="h-16 w-auto object-contain"
               priority
             />
             <span className="font-semibold text-foreground text-xs sm:text-sm md:text-base">
-              AuraLuxe Hair
+              Hanny's Luxe Hair
             </span>
           </Link>
 

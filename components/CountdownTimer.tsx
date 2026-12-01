@@ -83,8 +83,8 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({ targetDate: targetDateS
         <div className="flex flex-col items-center space-y-4">
           <div className="relative w-32 h-32 md:w-44 md:h-44 transition-transform hover:scale-105 duration-500">
             <Image
-              src="/aura-luxe-logo.png"
-              alt="AuraLuxe Logo"
+              src="/Hanny Luxe Hair Logo bg.png"
+              alt="Hanny's Luxe Hair logo"
               fill
               sizes="(max-width: 768px) 128px, 176px" // Fixed Image warning
               className="object-contain"
@@ -92,7 +92,7 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({ targetDate: targetDateS
             />
           </div>
           <h1 className="text-sm md:text-base font-bold tracking-[0.4em] text-foreground uppercase opacity-60">
-            AuraLuxe Hair
+            Hanny's Luxe Hair
           </h1>
         </div>
 

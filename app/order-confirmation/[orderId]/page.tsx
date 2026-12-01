@@ -276,15 +276,15 @@ export default function OrderConfirmationPage() {
           <div className="text-center border-b-2 border-gray-300 pb-3">
             <div className="flex justify-center mb-2">
               <Image
-                src="/aura-luxe-logo.png"
-                alt="AuraLuxe Hair"
+                src="/Hanny Luxe Hair Logo bg.png"
+                alt="Hanny's Luxe Hair"
                 width={100}
                 height={40}
                 className="h-10 w-auto"
                 style={{ width: 'auto', height: '2.5rem' }}
               />
             </div>
-            <h1 className="text-lg font-bold text-gray-900">AuraLuxe Hair</h1>
+            <h1 className="text-lg font-bold text-gray-900">Hanny's Luxe Hair</h1>
             <p className="text-xs text-gray-600">Premium Quality Hair Extensions</p>
           </div>
 
@@ -387,7 +387,7 @@ export default function OrderConfirmationPage() {
         </div>
       </div>
 
-      <WhatsAppButton message="Hi AuraLuxe Hair, I need support for my order." />
+      <WhatsAppButton message="Hi Hanny's Luxe Hair, I need support for my order." />
     </main>
   );
 }

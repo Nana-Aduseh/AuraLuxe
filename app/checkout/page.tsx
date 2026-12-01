@@ -1019,7 +1019,7 @@ export default function CheckoutPage() {
         </div>
       </div>
 
-      <WhatsAppButton message="Hi AuraLuxe Extensions, I need help with checkout." />
+      <WhatsAppButton message="Hi Hanny's Luxe Hair, I need help with checkout." />
 
       <PrePaystackModal
         isOpen={showPrePaystack}

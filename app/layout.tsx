@@ -12,7 +12,7 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] }); // This line was already present, no change needed here.
 
 export const metadata: Metadata = {
-  title: 'AuraLuxe Hair | Premium Hair',
+  title: "Hanny's Luxe Hair | Premium Hair",
   description: 'Premium hair extensions for all hair types. Shop trending and newest collections.',
   icons: {
     icon: '/favicon.ico',

@@ -8,7 +8,7 @@ export default function HeroSection() {
       <div className="absolute inset-0 z-0">
         <Image
           src={modelsImage}
-          alt="AuraLuxe Models"
+          alt="Hanny's Luxe Hair models"
           fill
           priority // Loads instantly to optimize Largest Contentful Paint (LCP)
           placeholder="blur" // Leverages automatic static import blurring

@@ -129,7 +129,7 @@ export default function Home() {
   }
 
   // Art Direction: Define different images for different screen sizes
-  const common = { alt: 'AuraLuxe Models', fill: true, priority: true, quality: 75 }
+  const common = { alt: "Hanny's Luxe Hair models", fill: true, priority: true, quality: 75 }
   const { props: { srcSet: desktop } } = getImageProps({ ...common, src: modelsWideImage })
   const { props: { srcSet: mobile, ...rest } } = getImageProps({ ...common, src: modelsImage })
 
@@ -146,7 +146,7 @@ export default function Home() {
               {...rest} 
               className="object-cover object-top w-full h-full" 
               fetchPriority="high"
-              alt="AuraLuxe Models"
+              alt="Hanny's Luxe Hair models"
             />
           </picture>
           {/* Gradient overlay to tint the image and ensure text readability */}
@@ -247,7 +247,7 @@ export default function Home() {
         </div>
       )}
 
-      <WhatsAppButton message="Hi AuraLuxe Hair, I want to place an order." />
+      <WhatsAppButton message="Hi Hanny's Luxe Hair, I want to place an order." />
 
       <Footer />
     </main>

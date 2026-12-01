@@ -40,7 +40,7 @@ export function SuccessModal({ isOpen, name }: SuccessModalProps) {
     <Dialog open={isOpen}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-center">Welcome to Aura Luxe! ✨</DialogTitle>
+          <DialogTitle className="text-center">Welcome to Hanny&apos;s Luxe Hair! ✨</DialogTitle>
           <DialogDescription className="text-center pt-4" asChild>
             <div className="space-y-4">
               <p className="text-base font-semibold text-foreground">

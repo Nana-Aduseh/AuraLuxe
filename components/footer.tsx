@@ -14,8 +14,8 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-3 md:flex-shrink-0 md:w-1/4">
             <Image
-              src="/aura-luxe-logo.png"
-              alt="AuraLuxe Hair"
+              src="/Hanny Luxe Hair Logo bg.png"
+              alt="Hanny's Luxe Hair"
               width={800}
               height={320}
               className="h-40 w-auto"
@@ -72,7 +72,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="text-primary-foreground/80 hover:text-primary-foreground transition-colors text-sm"
                 >
-                  AuraLuxe Hair
+                  Hanny's Luxe Hair
                 </a>
               </li>
               <li className="flex items-start gap-2">
@@ -89,7 +89,7 @@ export default function Footer() {
         <div className="border-t border-primary-foreground/20 pt-6">
           <div className="flex justify-center items-center">
             <p className="text-primary-foreground/60 text-sm">
-              © {currentYear} AuraLuxe Hair. All rights reserved.
+              © {currentYear} Hanny's Luxe Hair. All rights reserved.
             </p>
           </div>
         </div>
